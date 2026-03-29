@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scan History | AI Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="history-body">
+    <div class="container history-container">
+        <h1 class="title">📚 Scan History</h1>
+        <p class="subtitle">Review of previous AI analyses.</p>
+
+        <a href="{{ url_for('index') }}" class="btn back-btn">⬅️ Back to Scanner</a>
+
+        <div class="history-list">
+            {% if history %}
+                {% for record in history %}
+                <div class="history-card">
+                    <div class="history-image-col">
+                        <img src="{{ record.image_url }}" alt="Scan Image" class="history-img">
+                    </div>
+                    <div class="history-details-col">
+                        <h4 class="history-type type-{{ record.classification_type | lower }}">
+                            {{ record.classification_type }}
+                        </h4>
+                        
+                        <p class="history-prediction">Disease: {{ record.class_name }}</p> 
+                        <p class="history-confidence">Confidence: {{ record.confidence }}%</p>
+                        <p class="history-timestamp">Scanned: {{ record.timestamp }}</p>
+                        
+                        <span class="history-status status-{% if record.classification_type == 'Malignant' %}danger{% else %}safe{% endif %}">
+                            {% if record.classification_type == 'Malignant' %}
+                                🚨 High Concern
+                            {% else %}
+                                ✨ Low Concern
+                            {% endif %}
+                        </span>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p class="empty-history">No scan history found yet. Start a prediction!</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

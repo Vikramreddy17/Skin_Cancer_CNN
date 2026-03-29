@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Dynamic class for styling: "malignant" or "benign" -->
+        <div class="card card-output {% if 'Malignant' in disease %}malignant{% else %}benign{% endif %}">
+            <h1 class="title">Analysis Complete!</h1>
+            
+            <div class="image-preview">
+                {% if filename and filename != 'error.png' %}
+                    <!-- Display the uploaded image -->
+                    <img src="{{ url_for('static', filename='uploads/' + filename) }}" alt="Uploaded Skin Image">
+                {% else %}
+                    <!-- Placeholder for error -->
+                    <div class="image-placeholder">Error: Image Unavailable</div>
+                {% endif %}
+            </div>
+
+            <div class="result-box">
+                <!-- Dynamic Icon based on prediction -->
+                <h2 class="result-label dynamic-icon">
+                    {% if 'Malignant' in disease %}
+                        <span class="icon">🚨</span> High Alert:
+                    {% else %}
+                        <span class="icon">✅</span> Prediction:
+                    {% endif %}
+                </h2>
+                <p class="result-text">{{ disease }}</p>
+                
+                <h2 class="result-label advice-label">Next Steps & Confidence:</h2>
+                <p class="advice-text">{{ advice }}</p>
+            </div>
+            
+            <a href="{{ url_for('home') }}" class="button-primary back-btn">
+                <span class="icon">⬅️</span> Scan Another Image
+            </a>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Skin Cancer Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="sparkles"></div>
+
+    <div class="container">
+        <h1 class="title">🩺 AI Skin Cancer Detection</h1>
+        <p class="subtitle">Smart, Secure & Reliable Diagnostic Assistant</p>
+
+        <div class="top-actions-bar">
+            <a href="{{ url_for('history') }}" class="btn history-btn">📚 View History</a>
+            <button class="btn new-prediction-btn hidden" id="newPredictionBtn" onclick="location.reload()">✨ New Prediction</button>
+        </div>
+        
+        <div id="uploadContainer" class="upload-section">
+            <form id="uploadForm" enctype="multipart/form-data">
+                <input type="file" id="fileInput" name="file" accept="image/jpeg, image/png, image/jpg" hidden />
+                <button type="button" class="btn upload-btn" onclick="document.getElementById('fileInput').click()">📁 Upload Image</button>
+                <button type="button" class="btn capture-btn" onclick="captureImage()">📸 Take Photo</button>
+            </form>
+            <div id="imagePreview" class="image-preview">
+                <span id="previewText">No image selected</span>
+                <img id="previewImage" src="#" alt="Uploaded Image" class="hidden">
+            </div>
+        </div>
+
+        <button class="btn predict-btn" id="predictBtn" onclick="predictResult()">🔍 Get AI Analysis</button>
+        <p id="loadingIndicator" class="loading hidden">Analyzing...</p>
+
+        <div id="resultSection" class="result-section hidden">
+            <h2 id="resultText" class="result-text">Prediction Result</h2>
+            <div class="confidence-bar-container">
+                <div id="confidenceFill" class="confidence-fill"></div>
+            </div>
+            <p id="confidenceText" class="confidence-text"></p>
+        </div>
+    </div>
+
+    <div class="assistant-avatar" onclick="togglePanel()">
+        <img id="avatarImg" src="https://cdn-icons-png.flaticon.com/512/4712/4712035.png" alt="Doctor Avatar">
+    </div>
+
+    <div id="assistantPanel" class="assistant-panel hidden">
+        <div class="assistant-header">👨‍⚕️ Dr. AI Assistant</div>
+        <div id="assistantContent" class="assistant-content">
+            <p class="initial-msg">Upload an image and press "Get AI Analysis" to begin!</p>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

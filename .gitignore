@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.env
+.DS_Store
+
+# Virtual environment
+venv/
+env/
+
+# Uploaded images history
+vs code skin/static/history_images/
+
+# Editor files
+.vscode/

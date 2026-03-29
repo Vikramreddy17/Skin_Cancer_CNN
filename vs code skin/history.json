@@ -1,0 +1,23 @@
+[
+    {
+        "timestamp": "2025-10-04 18:34:00",
+        "filename": "20251004_183400_Screenshot 2025-10-04 172604.png",
+        "disease": "Melanocytic Nevus (NV)",
+        "confidence": "24.33%",
+        "is_high_risk": false
+    },
+    {
+        "timestamp": "2025-10-04 18:33:33",
+        "filename": "20251004_183332_Screenshot 2025-10-04 174707.png",
+        "disease": "Melanocytic Nevus (NV)",
+        "confidence": "100.00%",
+        "is_high_risk": false
+    },
+    {
+        "timestamp": "2025-10-04 18:32:00",
+        "filename": "20251004_183200_Screenshot 2025-10-04 174707.png",
+        "disease": "Melanocytic Nevus (NV)",
+        "confidence": "100.00%",
+        "is_high_risk": false
+    }
+]
