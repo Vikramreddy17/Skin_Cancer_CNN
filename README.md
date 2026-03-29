@@ -36,7 +36,7 @@ The system allows users or medical professionals to upload dermoscopy images. Th
 ## 🗂️ Included Documents
 This repository contains the complete package for my final year project submission:
 - **`Abstract bb1.pdf`**: The official abstract summarizing the problem statement, methodology, and outcome of the research.
-- **`reddy report.docx`**: The comprehensive final year project report detailing the network architecture, literature review, training data (HAM10000 / ISIC), and results.
+- **`Vikram report.docx`**: The comprehensive final year project report detailing the network architecture, literature review, training data (HAM10000 / ISIC), and results.
 - **`vs code skin/`**: The complete source code including the trained model (`.h5`), Python scripts, and UI templates.
 
 ## 🛠️ Technology Stack
